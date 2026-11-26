@@ -1,4 +1,4 @@
-# Arrephorion — Proportionate Writing
+# Arrephorion — Proportionate Writing: An Anti-Defensive AI Writing Skill
 
 English · [中文](README.zh-CN.md)
 
