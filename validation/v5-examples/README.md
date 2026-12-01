@@ -1,6 +1,6 @@
 # v5 — matched with/without examples for the README
 
-Purpose: give each README example case the same form as the Hume case: same configuration, same source and task, with and without the full skill (v0.3). Planned for ChatGPT work mode; all runs were made in Codex (Sol 6.1, high), so the Gate control pairs with the existing Codex v0.3 skill run. Fresh session per file, nothing else pasted; first run is the one used.
+Purpose: give each README example case the same form as the Hume case: same configuration, same source and task, with and without the full skill (v0.3). Planned for ChatGPT work mode; all runs were made in Codex (Sol 6.1, high), so the Gate control pairs with the existing Codex v0.3 skill run. Fresh session per file, nothing else pasted; first run is the one used. Run numbering is per language: run 1 answered in Chinese and is quoted in the Chinese README, run 2 answered in English and is quoted in the English README.
 
 | File | Case | Condition | Pairs with |
 |---|---|---|---|

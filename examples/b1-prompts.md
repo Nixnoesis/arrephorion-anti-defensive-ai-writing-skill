@@ -4,6 +4,8 @@ Both conditions received identical facts. The Treatment prompt is the Control pr
 
 Facts were transcribed from the frozen Phase 4 artifacts of the PM2S V3 DCML domain-validity audit (`DECISION.json`, `BOUNDS.json`, `CRITERION_DISTANCES.json`, `WITHIN_DEVELOPMENT_REFERENCE.json`, spec V2.1). Exact rational values are kept as stored; no decimals were supplied to the model.
 
+Note: the source artifacts named here are not in this repository. The facts above are transcriptions of their exact values; they cannot be independently re-checked from this repository alone.
+
 ## Control
 
 ```text

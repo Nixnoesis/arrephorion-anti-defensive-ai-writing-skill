@@ -6,7 +6,7 @@
 
 它会先从原始材料中列出所有可能的限定，分清哪些是忠实于材料所必需的、哪些可以由作者取舍，然后只在后者上写出三个版本，逐一对照材料核查，最后交给作者选择。
 
-**状态：** v0.3。在一次盲评对比中，同样的模型加上 skill 后，重复的限定更少，篇幅短了约三分之一，必要限定一条没丢（一份材料，每种配置各跑一次：属于初步迹象，尚未证实）。在 Codex 和 ChatGPT work 模式下表现稳定；不推荐在 ChatGPT 聊天模式下使用。详见[证据](#证据)。
+**状态：** v0.3。在一次盲评对比中，同样的模型加上 skill 后，重复的限定更少，篇幅短了约三分之一，必要限定一条没丢（一份材料，每种配置各跑一次：属于初步迹象，尚未证实）。在已有运行中，Codex 和 ChatGPT work 模式没有出现内容错误；不推荐在 ChatGPT 聊天模式下使用。每种配置各跑一次，不能证明普遍有效。详见[证据](#证据)。
 
 ## 用来解决什么
 
@@ -117,7 +117,16 @@ skill 会返回限定清单、三个版本（每版比上一版新增的内容�
 3. **逐版对照材料核查。** 硬错误在交给你之前就修好，并按"原文 → 修正 + 依据"记录；取舍只做描述。
 4. **把选择交还给你。** 你会拿到限定清单、标好差异的三个版本、一张引用新增内容的对比表，以及一个问题。你选定或要求合并后，skill 会交出一段去掉标记、读起来连贯的定稿，并重新核查。你可以调整限定的层级，但一条 Floor 限定要从正文中删掉，前提是它所保护的那句主张也相应收窄。
 
-完整说明见 [skills/proportionate-writing/SKILL.md](skills/proportionate-writing/SKILL.md)。可以作为 Claude Code 或 Codex 的 skill 使用，也可以直接贴进对话。
+完整说明见 [skills/proportionate-writing/SKILL.md](skills/proportionate-writing/SKILL.md)。
+
+安装：克隆本仓库，把 `skills/proportionate-writing/` 复制到你所用 Agent 的 skills 目录（例如 Claude Code 的 `~/.claude/skills/` 或 Codex 的 `~/.codex/skills/`），启用 `proportionate-writing`；也可以把 skill 正文直接贴进对话。版本：v0.3。
+
+```sh
+git clone https://github.com/Nixy-pwd/arrephorion-anti-defensive-ai-writing-skill.git
+cp -r arrephorion-anti-defensive-ai-writing-skill/skills/proportionate-writing ~/.claude/skills/
+```
+
+安装后先确认你的 Agent 已列出 `proportionate-writing` 这一 skill。
 
 ## 在哪里运行
 
@@ -160,13 +169,15 @@ Discussion、Results、Abstract、Conclusion 段落，以及研究发现的总�
 ## 局限
 
 - 重要的文字，请你自己或另请一位审阅者确认 Floor 清单。
+- 同一个模型既写又查，检查可能共享作者的盲点；自检不能视作独立验证。
 - 它不核查材料本身。你结果里的错误数字会被忠实地照搬。
 - 不同模型对 Floor/Weighed 的划分不一致。目前出现的划分错误都是把可选的当成必写的，这只会让最短的版本变长，不会漏掉东西。
 - 如果材料本身大多是必写内容，三个版本的差别会比较小。
+- B1 检验的是早期更严格的限定解释规则；正式版放宽后的 Step 2 规则（只有措辞本身没有说清后果时才加解释）尚未单独验证。见 EVIDENCE.md。
 
 ## 已有工作
 
-调研于 2026-11-09。各仓库的细节由另一个模型（GPT）读取仓库得出，我们没有逐个文件复核。
+调研于 2026-11-09。各仓库的细节由另一个模型（GPT）读取仓库得出，我们没有逐个文件复核。链接于 2026-12-01 复查，11 个全部有效。
 
 | 工作 | 做了什么 | 与本 skill 的区别 |
 |---|---|---|
@@ -177,18 +188,20 @@ Discussion、Results、Abstract、Conclusion 段落，以及研究发现的总�
 | [ABScribe](https://arxiv.org/abs/2310.00117) 与 [Luminate](https://arxiv.org/abs/2310.12953)（CHI 2024） | 生成多个版本，或沿若干维度生成版本，供用户探索 | 公开描述中未见对照材料核查 |
 | [Beyond Fluency](https://aclanthology.org/2026.wasp-1.15/)（WASP 2026） | 论断保留框架：衡量改写中认识论力度、证据关系、限定和归属的变化 | 是评估框架，不是写作工具 |
 
-在我们调研的工具中，没有一个同时做到：从材料中列出限定、写出在限定覆盖上有差异的多个版本、逐版对照材料核查、并把选择交给作者。调研采用了 GitHub、ACM DL、arXiv 和 Semantic Scholar 上的定向检索；这不能证明此类工具不存在。
+在我们调研的工具中，没有一个同时做到以下四点：从材料中列出限定、写出在限定覆盖上有差异的多个版本、逐版对照材料核查、并把选择交给作者。具体区别见上表。调研采用了 GitHub、ACM DL、arXiv 和 Semantic Scholar 上的定向检索；这不能证明此类工具不存在。
 
 ## 仓库内容
 
 - [skills/proportionate-writing/SKILL.md](skills/proportionate-writing/SKILL.md)：skill 本体
 - [CONFIGURATIONS.md](CONFIGURATIONS.md)：用哪种配置，附测试结果
 - [EVIDENCE.md](EVIDENCE.md)：B1 和 A2（早期实验）
-- [validation/](validation/)：run 1；v2 案例（决策记录）与 v0.3 回归；v3 案例（休谟）；v4 加不加 skill 对比
+- [validation/](validation/)：run 1；v2 案例（决策记录）与 v0.3 回归；v3 案例（休谟）；v4 加不加 skill 对比；v5 示例（与 README 案例配套的有/无 skill 对照）
 - [examples/](examples/)：B1 的 prompt、输出和限定示例
 
 ## 许可
 
 - skill 本体（`skills/` 目录）：[MIT](LICENSE)。
-- 其余内容（本 README、评测记录、数据）：[CC BY 4.0](LICENSE-docs)。使用其中的评测方法或数据时，请注明出自本仓库。
+- 其余内容（本 README、评测记录、数据）：[CC BY 4.0](LICENSE-docs.md)。使用其中的评测方法或数据时，请注明出自本仓库。
 - 休谟原文节选属于公有领域（Standard Ebooks 转录，CC0）。
+
+作者：© 2026 Nixy-pwd。skill 正文与评测记录在 AI 协助下完成，内容由作者负责。

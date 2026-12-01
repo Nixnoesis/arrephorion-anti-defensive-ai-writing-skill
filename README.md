@@ -6,7 +6,7 @@ A writing skill against defensive writing in result-bearing prose: fewer caveats
 
 It lists the caveats your source material supports, separates the ones faithfulness requires from the ones that are your call, writes three variants that differ only in the latter, checks each against the source, and asks you to choose.
 
-**Status:** v0.3. In a blind-scored comparison, the skill's output had fewer repeated caveats and was a third shorter than the same models without it, with no necessary caveat lost (one material, one run per configuration: suggestive, not established). Works reliably in Codex and ChatGPT work mode; not recommended in ChatGPT chat. Details under [Evidence](#evidence).
+**Status:** v0.3. In a blind-scored comparison, the skill's output had fewer repeated caveats and was a third shorter than the same models without it, with no necessary caveat lost (one material, one run per configuration: suggestive, not established). In the runs so far, Codex and ChatGPT work mode produced no content errors; ChatGPT chat is not recommended. One run per configuration does not establish general reliability. Details under [Evidence](#evidence).
 
 ## What it is for
 
@@ -56,7 +56,7 @@ With the skill (work mode; the Codex version keeps the same scope), the comparis
 
 ### Case 2 — PM2S domain-transportability audit (empirical results; with vs without the full skill)
 
-A statistical audit of a MIDI-to-score method on a new corpus. Formal verdict DOMAIN_TRANSPORTABILITY_FAIL, decided by criterion C3, whose lower bound (≈3.0795) clears its 3-semitone margin by about 2.65%; status PROVISIONAL_PENDING_PHASE_3B. Both conditions run in Codex, from the same frozen facts.
+A statistical audit of a MIDI-to-score method on a new corpus. Formal verdict DOMAIN_TRANSPORTABILITY_FAIL, decided by criterion C3, whose lower bound (≈3.0795) clears its 3-semitone margin by about 2.65%; status PROVISIONAL_PENDING_PHASE_3B. Both conditions run in Codex, from the same frozen facts. The Chinese README quotes the Chinese-language run of the same case.
 
 **Repetition and pre-emptive disclaimers (goal).** Without the skill, the provisional status is stated, then restated, and the paragraph adds disclaimers about things the source does not address (downstream performance, "every application of the method"):
 
@@ -119,7 +119,16 @@ In the tools we reviewed, the default workflow answers both at once and returns 
 3. **Check each variant against the source.** Hard errors are fixed before you see them and logged as original → corrected, with the source basis. Tradeoffs are described.
 4. **Hand back the choice.** Caveat list, marked variants, a table quoting what each variant adds, and one question. Once you choose or ask for a merge, the skill delivers a clean, continuous paragraph and re-checks it. You can move items between tiers, but a Floor caveat only leaves the text if the claim it protects is narrowed too.
 
-Full instructions: [skills/proportionate-writing/SKILL.md](skills/proportionate-writing/SKILL.md). It works as a Claude Code or Codex skill, or pasted into a chat.
+Full instructions: [skills/proportionate-writing/SKILL.md](skills/proportionate-writing/SKILL.md).
+
+Install: clone this repository and copy `skills/proportionate-writing/` into your agent's skills directory (for example, `~/.claude/skills/` for Claude Code or `~/.codex/skills/` for Codex), then enable the `proportionate-writing` skill. Or paste the skill text into a chat. Version: v0.3.
+
+```sh
+git clone https://github.com/Nixy-pwd/arrephorion-anti-defensive-ai-writing-skill.git
+cp -r arrephorion-anti-defensive-ai-writing-skill/skills/proportionate-writing ~/.claude/skills/
+```
+
+Verify the install by confirming your agent lists the `proportionate-writing` skill.
 
 ## Where to run it
 
@@ -162,13 +171,15 @@ This matches the earlier B1 experiment, where the skill's caveat rule alone (an 
 ## Limits
 
 - For high-stakes text, confirm the Floor list yourself or with a separate reviewer.
+- The same model writes and checks the variants, so the check can share the writer's blind spots; the self-check is not independent verification.
 - It does not check the source. A wrong number in your results will be reproduced faithfully.
 - Floor/Weighed placement varies between models. Placement errors so far were promotions (a Weighed caveat treated as Floor), which lengthen the shortest variant but do not drop anything.
 - When the source is mostly Floor material, the variants will differ less.
+- B1 tested an earlier, stricter version of the rule for explaining a caveat's role; the loosened Step 2 rule in the current skill (explain only when the wording does not already make the consequence clear) has not been separately tested. See EVIDENCE.md.
 
 ## Prior art
 
-Surveyed 2026-11-09. Repository details were read from the repositories by a second model (GPT); we have not re-verified every file.
+Surveyed 2026-11-09. Repository details were read from the repositories by a second model (GPT); we have not re-verified every file. Links re-checked 2026-12-01; all eleven were live.
 
 | Work | What it does | Difference from this skill |
 |---|---|---|
@@ -179,18 +190,20 @@ Surveyed 2026-11-09. Repository details were read from the repositories by a sec
 | [ABScribe](https://arxiv.org/abs/2310.00117) and [Luminate](https://arxiv.org/abs/2310.12953) (CHI 2024) | Generate multiple variants, or variants along dimensions, for the user to explore | Source checking not found in their published descriptions |
 | [Beyond Fluency](https://aclanthology.org/2026.wasp-1.15/) (WASP 2026) | Claim-Preservation Framework: measures shifts in epistemic force, evidential relation, qualification, attribution under rewriting | An evaluation framework, not a writing tool |
 
-No surveyed tool lists caveats from the source, writes variants that differ in caveat coverage, checks each against the source, and leaves the choice to the author. The survey used targeted searches on GitHub, ACM DL, arXiv, and Semantic Scholar; this does not show that no such tool exists.
+Among the tools surveyed, none does all four of these things: lists caveats from the source, writes variants that differ in caveat coverage, checks each against the source, and leaves the choice to the author. The concrete differences found are listed in the table above. The survey used targeted searches on GitHub, ACM DL, arXiv, and Semantic Scholar; this does not show that no such tool exists.
 
 ## Repository
 
 - [skills/proportionate-writing/SKILL.md](skills/proportionate-writing/SKILL.md): the skill
 - [CONFIGURATIONS.md](CONFIGURATIONS.md): which configuration to use, with results
 - [EVIDENCE.md](EVIDENCE.md): B1 and A2 (earlier experiments)
-- [validation/](validation/): run 1; v2 case (decision record) and v0.3 regression; v3 case (Hume); v4 baseline comparison
+- [validation/](validation/): run 1; v2 case (decision record) and v0.3 regression; v3 case (Hume); v4 baseline comparison; v5 examples (matched with/without examples for the README cases)
 - [examples/](examples/): B1 prompts, outputs, and caveat examples
 
 ## License
 
 - The skill (`skills/`): [MIT](LICENSE).
-- Everything else (this README, evaluation records, data): [CC BY 4.0](LICENSE-docs). If you use the evaluation method or data, please credit this repository.
+- Everything else (this README, evaluation records, data): [CC BY 4.0](LICENSE-docs.md). If you use the evaluation method or data, please credit this repository.
 - The Hume excerpts are public domain (Standard Ebooks transcription, CC0).
+
+Authorship: © 2026 Nixy-pwd. The skill and evaluation records were written with AI assistance; the author is responsible for their content.

@@ -2,6 +2,8 @@
 
 Blind scoring by G ([blind-scoring-raw.md](blind-scoring-raw.md)), unblinded with [blind-key.json](blind-key.json). One run per configuration per condition; one material. SUGGESTIVE.
 
+Note: the protocol ([protocol.md](protocol.md):35) described blind scoring by G as optional and stated scoring was not blind; it was in fact carried out — see [blind-scoring-raw.md](blind-scoring-raw.md) (scorer G, received 2026-11-09), unblinded with [blind-key.json](blind-key.json).
+
 ## Unblinded scores
 
 | Configuration | Condition | Label | Words | F1–F4 present | Content errors | Repeated caveats |

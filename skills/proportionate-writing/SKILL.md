@@ -5,6 +5,8 @@ description: Write or revise result-bearing prose (Discussion, Results, Abstract
 
 # Proportionate Writing
 
+Version: v0.3 (current skill; see README for the version history).
+
 How much weight a reader should give a finding is partly a judgment about what a wrong reading would cost, and that judgment belongs to the author. Whether the text is faithful to the source is not a judgment call. This skill separates the two: it fixes what the source requires, writes variants that differ only in what is the author's to choose, checks every variant against the source, and hands the choice back.
 
 ## Inputs
@@ -92,7 +94,7 @@ When the author chooses, deliver the final paragraph without marks. If the autho
 
 ## Limits
 
-- For high-stakes text, have the author or a separate reviewer confirm the Floor list.
+- The same model writes and checks the variants, so the check can share the writer's blind spots. For high-stakes text, have the author or a separate reviewer confirm the Floor list.
 - This skill does not verify the source itself. A wrong number in the source will be faithfully reproduced.
 - Three variants cost extra reading, reduced but not removed by the marks and the table. Use this for paragraphs that carry findings, not for every sentence.
 - When the source is mostly Floor material (for example, a decision record that is already qualified), the variants will differ less. That reflects the source, not a failure to vary.
