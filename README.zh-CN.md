@@ -122,7 +122,7 @@ skill 会返回限定清单、三个版本（每版比上一版新增的内容�
 安装：克隆本仓库，把 `skills/proportionate-writing/` 复制到你所用 Agent 的 skills 目录（例如 Claude Code 的 `~/.claude/skills/` 或 Codex 的 `~/.codex/skills/`），启用 `proportionate-writing`；也可以把 skill 正文直接贴进对话。版本：v0.3。
 
 ```sh
-git clone https://github.com/Nixy-pwd/arrephorion-anti-defensive-ai-writing-skill.git
+git clone https://github.com/Nixnoesis/arrephorion-anti-defensive-ai-writing-skill.git
 cp -r arrephorion-anti-defensive-ai-writing-skill/skills/proportionate-writing ~/.claude/skills/
 ```
 
@@ -204,4 +204,4 @@ Discussion、Results、Abstract、Conclusion 段落，以及研究发现的总�
 - 其余内容（本 README、评测记录、数据）：[CC BY 4.0](LICENSE-docs.md)。使用其中的评测方法或数据时，请注明出自本仓库。
 - 休谟原文节选属于公有领域（Standard Ebooks 转录，CC0）。
 
-作者：© 2026 Nixy-pwd。skill 正文与评测记录在 AI 协助下完成，内容由作者负责。
+作者：© 2026 Nixnoesis。skill 正文与评测记录在 AI 协助下完成，内容由作者负责。

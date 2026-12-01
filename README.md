@@ -124,7 +124,7 @@ Full instructions: [skills/proportionate-writing/SKILL.md](skills/proportionate-
 Install: clone this repository and copy `skills/proportionate-writing/` into your agent's skills directory (for example, `~/.claude/skills/` for Claude Code or `~/.codex/skills/` for Codex), then enable the `proportionate-writing` skill. Or paste the skill text into a chat. Version: v0.3.
 
 ```sh
-git clone https://github.com/Nixy-pwd/arrephorion-anti-defensive-ai-writing-skill.git
+git clone https://github.com/Nixnoesis/arrephorion-anti-defensive-ai-writing-skill.git
 cp -r arrephorion-anti-defensive-ai-writing-skill/skills/proportionate-writing ~/.claude/skills/
 ```
 
@@ -206,4 +206,4 @@ Among the tools surveyed, none does all four of these things: lists caveats from
 - Everything else (this README, evaluation records, data): [CC BY 4.0](LICENSE-docs.md). If you use the evaluation method or data, please credit this repository.
 - The Hume excerpts are public domain (Standard Ebooks transcription, CC0).
 
-Authorship: © 2026 Nixy-pwd. The skill and evaluation records were written with AI assistance; the author is responsible for their content.
+Authorship: © 2026 Nixnoesis. The skill and evaluation records were written with AI assistance; the author is responsible for their content.
