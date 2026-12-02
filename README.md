@@ -179,7 +179,7 @@ This matches the earlier B1 experiment, where the skill's caveat rule alone (an 
 
 ## Prior art
 
-Surveyed 2026-11-09. Repository details were read from the repositories by a second model (GPT); we have not re-verified every file. Links re-checked 2026-12-01; all eleven were live.
+Surveyed 2026-11-09. Repository details were read from the repositories by a second model (GPT); we have not re-verified every file. Links re-checked 2026-12-01; all eleven were live. Supplement 2026-12-02: Adkid-Zephyr/anti-defensive-writing-Skill was added in a follow-up review (link verified 2026-12-02); it was not part of the 2026-11-09 survey.
 
 | Work | What it does | Difference from this skill |
 |---|---|---|
@@ -189,6 +189,7 @@ Surveyed 2026-11-09. Repository details were read from the repositories by a sec
 | [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | Caveat protection, a claim-strength ladder, revision authorisation, qualification-drift audit | Closest overall; no variants that differ in caveat coverage, no per-variant split of fixes and tradeoffs |
 | [ABScribe](https://arxiv.org/abs/2310.00117) and [Luminate](https://arxiv.org/abs/2310.12953) (CHI 2024) | Generate multiple variants, or variants along dimensions, for the user to explore | Source checking not found in their published descriptions |
 | [Beyond Fluency](https://aclanthology.org/2026.wasp-1.15/) (WASP 2026) | Claim-Preservation Framework: measures shifts in epistemic force, evidential relation, qualification, attribution under rewriting | An evaluation framework, not a writing tool |
+| [Adkid-Zephyr/anti-defensive-writing-Skill](https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill) | Rewrites a paper passage under a press-release principle: twelve rules for narrative, language, experiment, and structure, as a skill plus prompt pack (Chinese and English) | Returns a single revised version by default; no source caveat list, no variants that differ in caveat coverage |
 
 Among the tools surveyed, none does all four of these things: lists caveats from the source, writes variants that differ in caveat coverage, checks each against the source, and leaves the choice to the author. The concrete differences found are listed in the table above. The survey used targeted searches on GitHub, ACM DL, arXiv, and Semantic Scholar; this does not show that no such tool exists.
 

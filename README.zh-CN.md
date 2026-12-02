@@ -177,7 +177,7 @@ Discussion、Results、Abstract、Conclusion 段落，以及研究发现的总�
 
 ## 已有工作
 
-调研于 2026-11-09。各仓库的细节由另一个模型（GPT）读取仓库得出，我们没有逐个文件复核。链接于 2026-12-01 复查，11 个全部有效。
+调研于 2026-11-09。各仓库的细节由另一个模型（GPT）读取仓库得出，我们没有逐个文件复核。链接于 2026-12-01 复查，11 个全部有效。补充 2026-12-02：Adkid-Zephyr/anti-defensive-writing-Skill 在后续复查中补入（链接 2026-12-02 核实有效），不在 2026-11-09 的原始调研范围内。
 
 | 工作 | 做了什么 | 与本 skill 的区别 |
 |---|---|---|
@@ -187,6 +187,7 @@ Discussion、Results、Abstract、Conclusion 段落，以及研究发现的总�
 | [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | 限定保护、论断强度阶梯、修改授权、限定漂移审计 | 整体最接近；没有在限定覆盖上有差异的多个版本，也没有逐版区分修正与取舍 |
 | [ABScribe](https://arxiv.org/abs/2310.00117) 与 [Luminate](https://arxiv.org/abs/2310.12953)（CHI 2024） | 生成多个版本，或沿若干维度生成版本，供用户探索 | 公开描述中未见对照材料核查 |
 | [Beyond Fluency](https://aclanthology.org/2026.wasp-1.15/)（WASP 2026） | 论断保留框架：衡量改写中认识论力度、证据关系、限定和归属的变化 | 是评估框架，不是写作工具 |
+| [Adkid-Zephyr/anti-defensive-writing-Skill](https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill) | 按“发布会原则”改写论文段落：叙事、语言、实验、结构共十二条规则，以 skill 加提示词包提供（中文与英文） | 默认只返回一个修改版；没有从材料中列出的限定清单，也没有在限定覆盖上有差异的多个版本 |
 
 在我们调研的工具中，没有一个同时做到以下四点：从材料中列出限定、写出在限定覆盖上有差异的多个版本、逐版对照材料核查、并把选择交给作者。具体区别见上表。调研采用了 GitHub、ACM DL、arXiv 和 Semantic Scholar 上的定向检索；这不能证明此类工具不存在。
 
