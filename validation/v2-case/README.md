@@ -1,6 +1,6 @@
 # v2 验证材料包
 
-已找回 2026-10-29 最终 Gate 关闭记录，并在运行前完成六条 Floor、四条 Weighed 预编码；运行前 C 将 F4 改为 W5，现为五条 Floor、五条 Weighed（见 v2-protocol-filled.md 的 Pre-run revision）。尚未运行验证。
+已找回 2026-10-29 最终 Gate 关闭记录，并在运行前完成六条 Floor、四条 Weighed 预编码；运行前 C 将 F4 改为 W5，现为五条 Floor、五条 Weighed（见 v2-protocol-filled.md 的 Pre-run revision）。验证已运行：v2 运行记录见 run-codex-raw.md 与 run-web-raw.md（2026-11-09 收到）；v0.3 回归见 v0.3-regression.md 及 v0.3-regression-result-codex.md、v0.3-regression-result-web.md、v0.3-regression-result-work.md。
 
 ## 怎么用
 
